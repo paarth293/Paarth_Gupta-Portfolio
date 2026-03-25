@@ -1,0 +1,387 @@
+/* ── Layout ──────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #0F0F0F;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(224,122,95,0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px clamp(1.5rem, 5vw, 6rem) 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* ── LEFT column ─────────────────────────────────────────────────── */
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.codeTag {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  margin-bottom: 22px;
+  animation: fadeSlideUp 0.6s ease both;
+}
+
+.codePrefix {
+  color: rgba(224,122,95,0.4);
+}
+
+.codeFn {
+  color: rgba(224,122,95,0.7);
+}
+
+/* Name */
+.nameBlock {
+  margin-bottom: 8px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: nowrap;
+  line-height: 1;
+}
+
+.nameWhite {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  color: #EDEDED;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.nameCyan {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  color: #E07A5F;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-shadow:
+    0 0 20px rgba(224,122,95,0.45),
+    0 0 60px rgba(224,122,95,0.15);
+}
+
+.nameUnderline {
+  width: 100%;
+  max-width: 400px;
+  margin: 10px 0 20px;
+  animation: expandLine 1s ease both 0.4s;
+  transform-origin: left;
+}
+
+/* Typewriter */
+.roleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-height: 28px;
+}
+
+.roleArrow {
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  color: rgba(224,122,95,0.5);
+}
+
+.roleText {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 400;
+  color: #EDEDED;
+  letter-spacing: 0.3px;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #E07A5F;
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 0.75s step-end infinite;
+  box-shadow: 0 0 6px rgba(224,122,95,0.8);
+}
+
+/* init() divider */
+.initSep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  width: 100%;
+  max-width: 380px;
+  animation: fadeSlideUp 0.7s ease both 0.2s;
+}
+
+.sepLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(108,158,191,0.2);
+  animation: expandLine 1s ease both 0.5s;
+  transform-origin: center;
+}
+
+.sepText {
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  color: rgba(108,158,191,0.5);
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+
+/* Bio */
+.bio {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(237,237,237,0.5);
+  line-height: 1.85;
+  max-width: 460px;
+  margin-bottom: 28px;
+  animation: fadeSlideUp 0.7s ease both 0.15s;
+}
+
+.bioCyan {
+  color: #E07A5F;
+  font-weight: 500;
+}
+
+.bioWhite {
+  color: rgba(237,237,237,0.88);
+  font-weight: 500;
+}
+
+/* Stats */
+.stats {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+  animation: fadeSlideUp 0.7s ease both 0.25s;
+}
+
+.statItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(237,237,237,0.45);
+  font-weight: 300;
+}
+
+.statArrow {
+  color: #FFB74D;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.statText {
+  line-height: 1.5;
+}
+
+/* Buttons */
+.btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 0.7s ease both 0.3s;
+}
+
+.btnFilled {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 4px;
+  border: 1px solid #E07A5F;
+  background: rgba(224,122,95,0.08);
+  color: #E07A5F;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 20px rgba(224,122,95,0.08);
+}
+
+.btnFilled:hover {
+  background: #E07A5F;
+  color: #0F0F0F;
+  box-shadow: 0 0 30px rgba(224,122,95,0.35);
+  transform: translateY(-1px);
+}
+
+.btnArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btnFilled:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+.btnOutline {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: 13px 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(237,237,237,0.18);
+  background: transparent;
+  color: rgba(237,237,237,0.5);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.08em;
+}
+
+.btnOutline:hover {
+  border-color: rgba(224,122,95,0.45);
+  color: #EDEDED;
+}
+
+/* ── RIGHT column — CSS 3D Cube ───────────────────────────────────── */
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeSlideUp 1s ease both 0.2s;
+}
+
+.sceneWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.orbitRing {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px dashed rgba(224,122,95,0.2);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%) rotate(0deg);
+  animation: orbitSpin 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -54%) rotate(0deg); }
+  to   { transform: translate(-50%, -54%) rotate(360deg); }
+}
+
+.cubeWrapper {
+  perspective: 600px;
+  width: 180px;
+  height: 180px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeRotate 14s linear infinite;
+}
+
+@keyframes cubeRotate {
+  0%   { transform: rotateY(0deg) rotateX(12deg); }
+  100% { transform: rotateY(360deg) rotateX(12deg); }
+}
+
+.face {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: rgba(224,122,95,0.04);
+  border: 1px solid rgba(224,122,95,0.35);
+  box-shadow: inset 0 0 20px rgba(224,122,95,0.06);
+}
+
+.faceF   { transform: translateZ(90px); }
+.faceB   { transform: rotateY(180deg) translateZ(90px); }
+.faceL   { transform: rotateY(-90deg) translateZ(90px); }
+.faceR   { transform: rotateY(90deg) translateZ(90px); }
+.faceTop { transform: rotateX(90deg) translateZ(90px); }
+.faceBot { transform: rotateX(-90deg) translateZ(90px); }
+
+.cubeTag {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: rgba(224,122,95,0.6);
+  letter-spacing: 0.15em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding: 100px 2rem 3rem;
+    gap: 50px;
+  }
+
+  .left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .nameRow { justify-content: center; }
+  .nameUnderline { margin-left: auto; margin-right: auto; }
+  .roleRow { justify-content: center; }
+  .initSep { margin-left: auto; margin-right: auto; }
+  .bio { text-align: left; max-width: 100%; }
+  .btns { justify-content: center; }
+
+  .right { order: -1; }
+  .cubeWrapper { width: 130px; height: 130px; }
+  .face { width: 130px; height: 130px; }
+  .faceF   { transform: translateZ(65px); }
+  .faceB   { transform: rotateY(180deg) translateZ(65px); }
+  .faceL   { transform: rotateY(-90deg) translateZ(65px); }
+  .faceR   { transform: rotateY(90deg) translateZ(65px); }
+  .faceTop { transform: rotateX(90deg) translateZ(65px); }
+  .faceBot { transform: rotateX(-90deg) translateZ(65px); }
+  .orbitRing { width: 210px; height: 210px; }
+}
+
+@media (max-width: 480px) {
+  .inner { padding: 90px 1.5rem 3rem; }
+  .nameRow { gap: 10px; }
+  .btns { flex-direction: column; width: 100%; }
+  .btnFilled, .btnOutline { justify-content: center; width: 100%; }
+}
