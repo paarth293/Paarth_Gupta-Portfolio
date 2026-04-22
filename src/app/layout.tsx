@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import dynamic from 'next/dynamic'
+import { Analytics } from '@vercel/analytics/next'
 
 const GlobalBackground = dynamic(
   () => import('@/components/GlobalBackground'),
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <GlobalBackground />
         {children}
+        <Analytics />
       </body>
     </html>
   )
